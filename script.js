@@ -3,36 +3,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-
-  /* ---------- drawn flowers ---------- */
-  const petal = (w, l) => `M0 0C${-w} ${-l * .3} ${-w * .9} ${-l * .82} 0 ${-l}C${w * .9} ${-l * .82} ${w} ${-l * .3} 0 0Z`;
-  const seeds = times(70, i => {
-    const a = i * 2.39996, r = 3.6 * Math.sqrt(i);
-    return `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="1.5"/>`;
-  });
-  const freckles = '<g fill="#b01450"><circle cx="-5" cy="-34" r="1.500"/><circle cx="6" cy="-40" r="1.500"/><circle cx="-7" cy="-47" r="1.300"/><circle cx="5" cy="-54" r="1.300"/><circle cx="8" cy="-30" r="1.300"/></g>';
-  const lilyPetal = (a, w, l) => `<g transform="rotate(${a})"><path d="${petal(w, l)}" fill="url(#g-lily)" stroke="#fff" stroke-width="1.500"/><path d="M0 -14L0 ${-l * .86}" stroke="#d63a75" stroke-width="2" stroke-linecap="round" opacity=".7"/>${freckles}</g>`;
-  $('#defs').innerHTML = `<defs>
-    <linearGradient id="g-sun" x1="0" y1="1" x2="0" y2="0"><stop offset=".3" stop-color="#f08a12"/><stop offset=".75" stop-color="#ffc22e"/></linearGradient>
-    <linearGradient id="g-lily" x1="0" y1="1" x2="0" y2="0"><stop offset=".08" stop-color="#e2447f"/><stop offset=".6" stop-color="#ff9fc0"/><stop offset="1" stop-color="#ffe1ec"/></linearGradient>
-    <linearGradient id="g-a" x1="0" y1="1" x2="0" y2="0"><stop offset=".45" stop-color="#d92d6d"/><stop offset="1" stop-color="#f786ad"/></linearGradient>
-    <linearGradient id="g-b" x1="0" y1="1" x2="0" y2="0"><stop offset=".5" stop-color="#f57aa5"/><stop offset="1" stop-color="#ffd0e0"/></linearGradient>
-    <symbol id="sunflower" viewBox="0 0 200 200"><g transform="translate(100 100)">
-      ${times(17, i => `<path d="${petal(17, 97)}" fill="#ec8f14" transform="rotate(${i * 21.18 + 10})"/>`)}
-      ${times(17, i => `<path d="${petal(16, 90)}" fill="url(#g-sun)" transform="rotate(${i * 21.18})"/>`)}
-      <circle r="38" fill="#4a1c12"/><circle r="31" fill="#6d2d17"/><g fill="#d98324">${seeds}</g></g></symbol>
-    <symbol id="lily" viewBox="0 0 200 200"><g transform="translate(100 100)">
-      ${[30, 150, 270].map(a => lilyPetal(a, 34, 92)).join('')}${[90, 210, 330].map(a => lilyPetal(a, 42, 97)).join('')}
-      <circle r="9" fill="#c3d77a"/>
-      ${times(6, i => `<g transform="rotate(${i * 60 + 12})"><path d="M0 0Q7 -20 2 -38" fill="none" stroke="#f3f0b4" stroke-width="2.500"/><ellipse cx="2" cy="-40" rx="6" ry="2.800" fill="#c4501b"/></g>`)}
-      </g></symbol></defs>`;
-
-  const ring = (n, w, l, fill, off, start, rib) => times(n, i => `<g transform="translate(300 300) rotate(${i * 360 / n + off})"><g class="pt" style="--i:${start + i}"><path d="${petal(w, l)}" fill="${fill}"/>${rib ? `<path d="M0 -170L0 ${-l * .88}" stroke="${rib}" stroke-width="2.500" stroke-linecap="round"/>` : ''}</g></g>`);
-  const [back, front] = $$('.ring');
-  back.innerHTML = ring(14, 64, 296, 'url(#g-a)', 0, 0, '#c9215f');
-  front.innerHTML = ring(14, 54, 256, 'url(#g-b)', 12.8, 8, '#f0719d') + ring(24, 26, 207, 'url(#g-sun)', 0, 14);
-
   /* ---------- headings split into words ---------- */
   const split = el => {
     el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => {
@@ -44,25 +14,40 @@
 
   /* ---------- gallery ---------- */
   const photos = [
-    ['portrait', 'Evening lights'], ['river-sunset', 'Sunset on the river'], ['lotus-park', 'Lotus buds in the park'],
-    ['coffee', 'Coffee for two'], ['flower-market', 'At the flower stall'], ['campus', 'A sunny day on the field'],
+    ['portrait', 'Evening lights'], ['flower-beds', 'Among the flower beds'], ['river-sunset', 'Sunset on the river'], ['lotus-bouquet', 'A bouquet of lotus'], ['roses-table', 'Roses on the table'], ['petunia-steps', 'Petunias on the steps'], ['lotus-park', 'Lotus buds in the park'],
+    ['window-light', 'Sunlight by the window'], ['coffee', 'Coffee for two'], ['flower-market', 'At the flower stall'], ['sunflower-night', 'A sunflower at night'], ['campus', 'A sunny day on the field'], ['lotus-rose', 'Lotus buds and a rose'],
     ['evening-walk', 'An evening walk'], ['garden-dusk', 'Garden at dusk'], ['city-dinner', 'Dinner above the city']
   ];
   const track = $('#track'), gallery = $('#gallery');
-  track.innerHTML = photos.map(([f, c], i) => `<button class="shot" type="button" data-i="${i}"><span><img src="images/${f}-440.webp" srcset="images/${f}-440.webp 440w, images/${f}.webp 738w" sizes="(max-width:820px) 74vw, 400px" width="440" height="584" loading="lazy" decoding="async" alt="Smita: ${c.toLowerCase()}"></span><em>${c}</em></button>`).join('');
+  track.innerHTML = photos.map(([f, c], i) => `<button class="shot" type="button" data-i="${i}"><span><img src="images/${f}-440.webp" srcset="images/${f}-440.webp 440w, images/${f}.webp 800w" sizes="(max-width:820px) 74vw, 400px" width="440" height="584" loading="lazy" decoding="async" alt="Smita: ${c.toLowerCase()}"></span><em>${c}</em></button>`).join('');
 
   let travel = 0;
+  const PACE = .7, shots = $$('.shot');
+  /* photos turn in 3D as they pass the middle of the screen */
+  const turn = () => {
+    if (calm) return;
+    const mid = innerWidth / 2, all = shots.map(s => s.getBoundingClientRect());
+    all.forEach((r, i) => {
+      if (r.right < -200 || r.left > innerWidth + 200) return;
+      const d = clamp((r.left + r.width / 2 - mid) / innerWidth, -.8, .8);
+      shots[i].firstElementChild.style.transform = `rotateY(${(-d * 34).toFixed(2)}deg) translateZ(${(-Math.abs(d) * 70).toFixed(1)}px)`;
+    });
+  };
+  let turning = 0;
+  track.addEventListener('scroll', () => { if (!turning) turning = requestAnimationFrame(() => { turning = 0; turn(); }); }, { passive: true });
   const layoutGallery = () => {
     const pin = innerWidth > 820 && innerHeight > 600 && !calm;
     gallery.classList.toggle('pinned', pin);
     track.style.transform = '';
     travel = pin ? Math.max(0, track.scrollWidth - document.documentElement.clientWidth) : 0;
-    gallery.style.height = pin ? `${travel + innerHeight}px` : '';
+    gallery.style.height = pin ? `${travel * PACE + innerHeight}px` : '';
+    shots.forEach(s => { s.firstElementChild.style.transform = ''; });
+    turn();
   };
   track.addEventListener('focusin', e => {
     if (!travel || !e.target.matches(':focus-visible')) return;
     const x = e.target.offsetLeft - innerWidth / 2 + e.target.offsetWidth / 2;
-    scrollTo({ top: gallery.offsetTop + clamp(x, 0, travel), behavior: 'instant' });
+    scrollTo({ top: gallery.offsetTop + clamp(x, 0, travel) * PACE, behavior: 'instant' });
   });
 
   /* ---------- viewer ---------- */
@@ -96,31 +81,36 @@
   });
   vImg.draggable = false;
 
-  /* ---------- garden ---------- */
-  const garden = $('#garden'), bed = $('.bed'), max = 34;
-  const plant = (kind, x, h, delay = 0) => {
-    const w = clamp(h * .42, 70, 150), lean = Math.random() * 16 - 8, el = document.createElement('div');
-    el.className = 'fl';
-    el.style.cssText = `left:${x}%;width:${w}px;height:${h}px;margin-left:${-w / 2}px;z-index:${Math.round(900 - h)};--d:${delay}s;--t:${(4 + Math.random() * 3).toFixed(1)}s`;
-    const y = w / 2, m = (h + y) / 2;
-    el.innerHTML = `<div><svg class="stem" viewBox="0 0 ${w} ${h}"><path d="M${w / 2} ${h}Q${w / 2 + lean} ${m} ${w / 2} ${y}" fill="none" stroke="#3f7233" stroke-width="6" stroke-linecap="round"/><path d="M${w / 2} ${h * .82}q${w * .1} ${-w * .32} ${w * .46} ${-w * .3}q${-w * .08} ${w * .34} ${-w * .46} ${w * .3}Z" fill="#4d8540"/><path d="M${w / 2} ${h * .7}q${-w * .1} ${-w * .3} ${-w * .44} ${-w * .26}q${w * .08} ${w * .32} ${w * .44} ${w * .26}Z" fill="#68a052"/></svg><svg class="head"><use href="#${kind}"/></svg></div>`;
-    bed.append(el);
-    if (bed.children.length > max) bed.firstElementChild.remove();
-    return el;
+  /* ---------- 3D flowers, loaded after the page is readable ---------- */
+  const garden = $('#garden'), lilies = ['lily-white', 'lily-pink', 'lily-magenta'];
+  let meadow = null, li = 0, mixed = 0;
+  const nextLily = () => {
+    const k = lilies[li++ % 3];
+    $('#next-lily').src = `images/${lilies[li % 3]}.webp`;
+    return k;
   };
-  const small = innerWidth < 700;
-  const first = (small ? [6, 24, 42, 60, 78, 95] : [4, 12, 21, 30, 39, 49, 58, 67, 76, 86, 95])
-    .map((x, i) => plant(i % 2 ? 'lily' : 'sunflower', x, garden.clientHeight * [.52, .36, .6, .42, .5][i % 5] * (small ? .82 : 1), i * .09));
-  let next = 0;
-  const grow = (kind, x, h) => { const el = plant(kind, x, h); void el.offsetWidth; el.classList.add('up'); };
+  $('#plant-sun').onclick = () => meadow?.plant('sunflower');
+  $('#plant-lily').onclick = () => { if (meadow) meadow.plant(nextLily()); };
   garden.addEventListener('click', e => {
-    if (e.target.closest('button')) return;
-    const r = garden.getBoundingClientRect(), b = bed.getBoundingClientRect();
-    grow(next++ % 2 ? 'lily' : 'sunflower', clamp((e.clientX - r.left) / r.width * 100, 3, 97), clamp(b.bottom - e.clientY + 40, 130, r.height * .72));
+    if (!meadow || e.target.closest('button')) return;
+    const r = garden.getBoundingClientRect();
+    meadow.plantAt(mixed++ % 2 ? nextLily() : 'sunflower', (e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
   });
-  const random = kind => grow(kind, 5 + Math.random() * 90, garden.clientHeight * (.3 + Math.random() * .3));
-  $('#plant-sun').onclick = () => random('sunflower');
-  $('#plant-lily').onclick = () => random('lily');
+  const flat = () => document.documentElement.classList.add('flat');
+  const near = (el, margin, f) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); f(); } }, { rootMargin: margin }); o.observe(el); };
+  const engine = () => import('./flowers.js');
+  near($('#wreath'), '0px', () => engine().then(f => f.wreath($('#wreath'), calm)).catch(flat));
+  /* build the garden while the page is idle, so scrolling to it never stutters */
+  let sown = false;
+  const sow = () => {
+    if (sown) return; sown = true;
+    engine().then(f => {
+      meadow = f.garden($('#meadow'), calm);
+      near($('.plant'), '0px', () => meadow.wake());
+    }).catch(flat);
+  };
+  near(garden, '900px', sow);
+  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(sow), 5000));
 
   /* ---------- reveal on scroll ---------- */
   const seen = new IntersectionObserver(es => es.forEach(e => {
@@ -128,10 +118,6 @@
   }), { rootMargin: '0px 0px -12% 0px' });
   $$('[data-r],[data-open],[data-split]').forEach(el => seen.observe(el));
   $$('.facts [data-r]').forEach((el, i) => { el.style.transitionDelay = `${i * 90}ms`; });
-  new IntersectionObserver(([e]) => {
-    garden.classList.toggle('live', e.isIntersecting);
-    if (e.isIntersecting) first.forEach(f => f.classList.add('up'));
-  }, { threshold: .2 }).observe(garden);
 
   const links = $$('.nav a');
   const spy = new IntersectionObserver(es => es.forEach(e => {
@@ -156,10 +142,6 @@
   let pos = scrollY, raf = 0;
   const paint = () => {
     const vh = innerHeight, lag = scrollY - pos;
-    if (pos < vh * 1.3) {
-      back.style.transform = `rotate(${pos * .06}deg)`;
-      front.style.transform = `rotate(${-pos * .09}deg)`;
-    }
     for (const im of pars) {
       const r = im.parentElement.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) continue;
@@ -170,7 +152,9 @@
     live.style.strokeDashoffset = vineLen * (1 - clamp((vh * .72 - v.top - lag) / v.height));
     const g = garden.getBoundingClientRect();
     if (g.top < vh && g.bottom > 0) sunball.style.transform = `translate3d(0,${((g.top + lag) / vh * 130).toFixed(1)}px,0)`;
-    if (travel) track.style.transform = `translate3d(${-clamp(pos - gallery.offsetTop, 0, travel).toFixed(1)}px,0,0)`;
+    if (travel && pos > gallery.offsetTop - vh && pos < gallery.offsetTop + travel * PACE + vh) {
+      track.style.transform = `translate3d(${-clamp((pos - gallery.offsetTop) / PACE, 0, travel).toFixed(1)}px,0,0)`; turn();
+    }
   };
   const step = () => {
     pos += (scrollY - pos) * .14;
@@ -203,7 +187,8 @@
   };
   const drawPetal = (x, p) => {
     x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.scale(1, .45 + .55 * Math.abs(Math.cos(p.f)));
-    x.fillStyle = p.c; x.beginPath(); x.moveTo(0, p.s);
+    const g = x.createLinearGradient(0, p.s, 0, -p.s); g.addColorStop(0, p.c); g.addColorStop(1, '#fff0f5');
+    x.fillStyle = g; x.beginPath(); x.moveTo(0, p.s);
     x.bezierCurveTo(-p.s, p.s * .2, -p.s * .7, -p.s, 0, -p.s * .8);
     x.bezierCurveTo(p.s * .7, -p.s, p.s, p.s * .2, 0, p.s); x.fill(); x.restore();
   };

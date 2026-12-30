@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://smita-sarkar.vercel.app/images/share.jpg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/yeseva-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/portrait.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -20,7 +20,6 @@
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<svg id="defs" width="0" height="0" aria-hidden="true"></svg>
 
 <nav class="nav" aria-label="Main">
   <a href="#about">About</a><a href="#studies">Studies</a><a href="#flowers">Flowers</a><a href="#gallery">Gallery</a><a href="#birthday">Birthday</a>
@@ -34,9 +33,9 @@
     <a class="btn" href="#about">Come on in</a>
   </div>
   <div class="bloom">
-    <svg class="ring back" viewBox="0 0 600 600" aria-hidden="true"></svg>
-    <svg class="ring front" viewBox="0 0 600 600" aria-hidden="true"></svg>
     <img src="images/portrait.webp" width="738" height="980" alt="Smita smiling and looking to one side, in a mustard embroidered dress" fetchpriority="high">
+    <img class="wreath-still" src="images/wreath.webp" width="900" height="900" alt="">
+    <canvas class="wreath" id="wreath" aria-hidden="true"></canvas>
   </div>
 </header>
 
@@ -44,8 +43,8 @@
 <section class="about scallop" id="about">
   <div class="wrap about-grid">
     <figure class="arch" data-open>
-      <div class="clip"><img data-par src="images/river-sunset.webp" srcset="images/river-sunset-440.webp 440w, images/river-sunset.webp 738w" sizes="(max-width:820px) 88vw, 480px" width="738" height="980" loading="lazy" alt="Smita in a purple saree sitting in a wooden boat at sunset"></div>
-      <svg class="stick lily" aria-hidden="true"><use href="#lily"/></svg>
+      <div class="clip"><img data-par src="images/flower-beds.webp" srcset="images/flower-beds-440.webp 440w, images/flower-beds.webp 900w" sizes="(max-width:820px) 88vw, 480px" width="900" height="1200" loading="lazy" alt="Smita in an orange saree sitting beside beds of pink and white flowers"></div>
+      <img class="stick lily" src="images/lily-magenta.webp" width="400" height="400" loading="lazy" alt="">
     </figure>
     <div>
       <h2 data-split>Hello, I'm Smita</h2>
@@ -54,8 +53,8 @@
         <div data-r><dt>Hometown</dt><dd>Rajshahi</dd></div>
         <div data-r><dt>Birthday</dt><dd>7 May</dd></div>
         <div data-r><dt>Studying</dt><dd>BBA</dd></div>
-        <div data-r><dt>Favourite flowers</dt><dd>Sunflower and lily</dd></div>
       </dl>
+      <blockquote data-r><p>Love flowers the way they love the sun: every day, with your whole face turned towards them.</p></blockquote>
     </div>
   </div>
 </section>
@@ -67,15 +66,15 @@
       <div class="path-box">
         <svg class="vine" aria-hidden="true"><path class="ghost"/><path class="live"/></svg>
       <ol class="path">
-        <li data-r><svg class="bud" aria-hidden="true"><use href="#lily"/></svg><h3>Mochmoil High School</h3><p>School</p></li>
-        <li data-r><svg class="bud" aria-hidden="true"><use href="#lily"/></svg><h3>Adamjee Cantonment College</h3><p>College</p></li>
-        <li data-r><svg class="bud" aria-hidden="true"><use href="#sunflower"/></svg><h3>United International University</h3><p>BBA, since 25 May 2024</p>
+        <li data-r><img class="bud" src="images/lily-white.webp" width="400" height="400" loading="lazy" alt=""><h3>Mochmoil High School</h3><p>School</p></li>
+        <li data-r><img class="bud" src="images/lily-pink.webp" width="400" height="400" loading="lazy" alt=""><h3>Adamjee Cantonment College</h3><p>College</p></li>
+        <li data-r><img class="bud" src="images/sunflower.webp" width="400" height="400" loading="lazy" alt=""><h3>United International University</h3><p>BBA, since 25 May 2024</p>
           <p class="days"><strong id="uiu-days">2 years</strong> <span>at UIU and counting</span></p></li>
       </ol></div>
     </div>
     <figure class="arch campus" data-open>
       <div class="clip"><img data-par src="images/campus.webp" srcset="images/campus-440.webp 440w, images/campus.webp 738w" sizes="(max-width:820px) 88vw, 480px" width="738" height="980" loading="lazy" alt="Smita on a sunny field wearing a United International University lanyard"></div>
-      <svg class="stick sun" aria-hidden="true"><use href="#sunflower"/></svg>
+      <img class="stick sun" src="images/sunflower.webp" width="400" height="400" loading="lazy" alt="">
     </figure>
   </div>
 </section>
@@ -91,12 +90,11 @@
   </div>
   <div class="garden" id="garden">
     <div class="sunball" aria-hidden="true"></div>
-    <svg class="hill far" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C200 10 380 20 600 80S1010 130 1200 40V200H0Z"/></svg>
-    <div class="bed" aria-hidden="true"></div>
-    <svg class="hill near" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 40 470 150 720 100S1060 50 1200 110V200H0Z"/></svg>
+    <svg class="hill" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#f7b9b6" d="M0 110C160 20 300 60 470 96S820 10 980 50S1140 90 1200 70V200H0Z"/><path fill="#eebfa9" d="M0 150C220 80 420 130 640 140S1030 90 1200 130V200H0Z"/></svg>
+    <canvas id="meadow" aria-hidden="true"></canvas>
     <div class="plant">
-      <button class="btn" id="plant-sun" type="button">Plant a sunflower</button>
-      <button class="btn pale" id="plant-lily" type="button">Plant a lily</button>
+      <button class="btn" id="plant-sun" type="button"><img src="images/sunflower.webp" width="34" height="34" alt="">Plant a sunflower</button>
+      <button class="btn pale" id="plant-lily" type="button"><img id="next-lily" src="images/lily-white.webp" width="34" height="34" alt="">Plant a lily</button>
     </div>
   </div>
 </section>
@@ -130,8 +128,8 @@
         <rect x="212" y="72" width="16" height="60" rx="4" fill="#c9215f"/><path d="M212 90l16-10v10l-16 10zM212 112l16-10v10l-16 10z" fill="#fff6f9"/>
         <path d="M220 72v-8" stroke="#5b1133" stroke-width="3"/>
         <g class="flame"><path d="M220 20c18 20 16 44 0 46c-16-2-18-26 0-46Z" fill="#f2622e"/><path d="M220 38c9 11 8 25 0 26c-8-1-9-15 0-26Z" fill="#fff1b8"/></g>
-        <use href="#sunflower" x="136" y="292" width="58" height="58"/><use href="#lily" x="196" y="294" width="58" height="58"/><use href="#sunflower" x="256" y="290" width="58" height="58"/>
-        <use href="#lily" x="152" y="106" width="42" height="42"/><use href="#lily" x="246" y="106" width="42" height="42"/>
+        <image href="images/sunflower.webp" x="132" y="288" width="66" height="66"/><image href="images/lily-pink.webp" x="192" y="290" width="66" height="66"/><image href="images/sunflower.webp" x="252" y="286" width="66" height="66"/>
+        <image href="images/lily-white.webp" x="148" y="102" width="50" height="50"/><image href="images/lily-magenta.webp" x="242" y="102" width="50" height="50"/>
       </svg>
       <canvas class="burst" aria-hidden="true"></canvas>
     </div>
