@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smita Sarkar</title>
+<meta name="description" content="The personal website of Smita Sarkar: studies, flowers, photos and a birthday countdown.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffdbe7">
+<meta property="og:title" content="Smita Sarkar">
+<meta property="og:description" content="Sunflowers, lilies and a few favourite photos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://smita-sarkar.vercel.app/images/share.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/yeseva-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/portrait.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<svg id="defs" width="0" height="0" aria-hidden="true"></svg>
+
+<nav class="nav" aria-label="Main">
+  <a href="#about">About</a><a href="#studies">Studies</a><a href="#flowers">Flowers</a><a href="#gallery">Gallery</a><a href="#birthday">Birthday</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas class="petals" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1><span>Smita</span> <span>Sarkar</span></h1>
+    <p>A Rajshahi girl, a BBA student at United International University, and a lover of flowers, sunflowers and lilies most of all.</p>
+    <a class="btn" href="#about">Come on in</a>
+  </div>
+  <div class="bloom">
+    <svg class="ring back" viewBox="0 0 600 600" aria-hidden="true"></svg>
+    <svg class="ring front" viewBox="0 0 600 600" aria-hidden="true"></svg>
+    <img src="images/portrait.webp" width="738" height="980" alt="Smita smiling and looking to one side, in a mustard embroidered dress" fetchpriority="high">
+  </div>
+</header>
+
+<main>
+<section class="about scallop" id="about">
+  <div class="wrap about-grid">
+    <figure class="arch" data-open>
+      <div class="clip"><img data-par src="images/river-sunset.webp" srcset="images/river-sunset-440.webp 440w, images/river-sunset.webp 738w" sizes="(max-width:820px) 88vw, 480px" width="738" height="980" loading="lazy" alt="Smita in a purple saree sitting in a wooden boat at sunset"></div>
+      <svg class="stick lily" aria-hidden="true"><use href="#lily"/></svg>
+    </figure>
+    <div>
+      <h2 data-split>Hello, I'm Smita</h2>
+      <p class="lead" data-r>I study business at United International University. Rajshahi is my hometown, and flowers are my favourite thing to carry around.</p>
+      <dl class="facts">
+        <div data-r><dt>Hometown</dt><dd>Rajshahi</dd></div>
+        <div data-r><dt>Birthday</dt><dd>7 May</dd></div>
+        <div data-r><dt>Studying</dt><dd>BBA</dd></div>
+        <div data-r><dt>Favourite flowers</dt><dd>Sunflower and lily</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="studies scallop" id="studies">
+  <div class="wrap studies-grid">
+    <div>
+      <h2 data-split>Where I've been growing</h2>
+      <div class="path-box">
+        <svg class="vine" aria-hidden="true"><path class="ghost"/><path class="live"/></svg>
+      <ol class="path">
+        <li data-r><svg class="bud" aria-hidden="true"><use href="#lily"/></svg><h3>Mochmoil High School</h3><p>School</p></li>
+        <li data-r><svg class="bud" aria-hidden="true"><use href="#lily"/></svg><h3>Adamjee Cantonment College</h3><p>College</p></li>
+        <li data-r><svg class="bud" aria-hidden="true"><use href="#sunflower"/></svg><h3>United International University</h3><p>BBA, since 25 May 2024</p>
+          <p class="days"><strong id="uiu-days">2 years</strong> <span>at UIU and counting</span></p></li>
+      </ol></div>
+    </div>
+    <figure class="arch campus" data-open>
+      <div class="clip"><img data-par src="images/campus.webp" srcset="images/campus-440.webp 440w, images/campus.webp 738w" sizes="(max-width:820px) 88vw, 480px" width="738" height="980" loading="lazy" alt="Smita on a sunny field wearing a United International University lanyard"></div>
+      <svg class="stick sun" aria-hidden="true"><use href="#sunflower"/></svg>
+    </figure>
+  </div>
+</section>
+
+<section class="flowers scallop" id="flowers">
+  <div class="wrap flowers-grid">
+    <figure class="round" data-open><div class="clip"><img data-par src="images/flower-market.webp" srcset="images/flower-market-440.webp 440w, images/flower-market.webp 738w" sizes="(max-width:820px) 60vw, 400px" width="738" height="980" loading="lazy" alt="Smita at a flower stall holding a sunflower bouquet"></div></figure>
+    <div class="flowers-text">
+      <h2 data-split>Sunflowers and lilies, please</h2>
+      <p class="lead" data-r>Any flower makes the day better. These two make it perfect. There is a whole garden of them just below, and you can add your own.</p>
+    </div>
+    <figure class="round low" data-open><div class="clip"><img data-par src="images/lotus-park.webp" srcset="images/lotus-park-440.webp 440w, images/lotus-park.webp 738w" sizes="(max-width:820px) 60vw, 400px" width="738" height="980" loading="lazy" alt="Smita walking in a park with a bunch of pink lotus buds"></div></figure>
+  </div>
+  <div class="garden" id="garden">
+    <div class="sunball" aria-hidden="true"></div>
+    <svg class="hill far" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C200 10 380 20 600 80S1010 130 1200 40V200H0Z"/></svg>
+    <div class="bed" aria-hidden="true"></div>
+    <svg class="hill near" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 40 470 150 720 100S1060 50 1200 110V200H0Z"/></svg>
+    <div class="plant">
+      <button class="btn" id="plant-sun" type="button">Plant a sunflower</button>
+      <button class="btn pale" id="plant-lily" type="button">Plant a lily</button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="pin">
+    <div class="wrap gallery-head"><h2 data-split>Photo gallery</h2><p data-r>Tap a photo to see it larger.</p></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section class="birthday scallop" id="birthday">
+  <div class="wrap birthday-grid">
+    <div>
+      <h2 data-split id="bday-title">Counting down to 7 May</h2>
+      <div class="count" id="count" role="timer" aria-live="off">
+        <div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>minutes</span></div><div><b id="cd-s">0</b><span>seconds</span></div>
+      </div>
+      <button class="btn" id="candle" type="button">Blow out the candle</button>
+    </div>
+    <div class="cake" data-r>
+      <svg viewBox="0 0 440 400" role="img" aria-label="A pink birthday cake with one candle">
+        <ellipse cx="220" cy="368" rx="200" ry="20" fill="#e0a21c"/>
+        <path d="M30 350h380c0 14-40 22-190 22S30 364 30 350Z" fill="#fff6f9"/>
+        <path d="M66 226h308v126q-154 18-308 0Z" fill="#f77fa8"/><path d="M300 226h74v126q-36 5-74 7Z" fill="#d94a7e"/>
+        <path d="M66 226h308v30a19 19 0 0 1-38.500 0a19 19 0 0 1-38.500 14a19 19 0 0 1-38.500-10a19 19 0 0 1-38.500 14a19 19 0 0 1-38.500-10a19 19 0 0 1-38.500 10a19 19 0 0 1-38.500-14a19 19 0 0 1-38.500-4Z" fill="#fff6f9"/>
+        <ellipse cx="220" cy="226" rx="154" ry="20" fill="#ffe3ec"/>
+        <path d="M120 132h200v90q-100 16-200 0Z" fill="#ffa9c4"/><path d="M270 132h50v90q-24 5-50 7Z" fill="#ec6d98"/>
+        <path d="M120 132h200v22a16.600 16.600 0 0 1-33.300 0a16.600 16.600 0 0 1-33.300 12a16.600 16.600 0 0 1-33.400-10a16.600 16.600 0 0 1-33.300 10a16.600 16.600 0 0 1-33.300-12a16.600 16.600 0 0 1-33.400 0Z" fill="#fff6f9"/>
+        <ellipse cx="220" cy="132" rx="100" ry="14" fill="#ffe3ec"/>
+        <rect x="212" y="72" width="16" height="60" rx="4" fill="#c9215f"/><path d="M212 90l16-10v10l-16 10zM212 112l16-10v10l-16 10z" fill="#fff6f9"/>
+        <path d="M220 72v-8" stroke="#5b1133" stroke-width="3"/>
+        <g class="flame"><path d="M220 20c18 20 16 44 0 46c-16-2-18-26 0-46Z" fill="#f2622e"/><path d="M220 38c9 11 8 25 0 26c-8-1-9-15 0-26Z" fill="#fff1b8"/></g>
+        <use href="#sunflower" x="136" y="292" width="58" height="58"/><use href="#lily" x="196" y="294" width="58" height="58"/><use href="#sunflower" x="256" y="290" width="58" height="58"/>
+        <use href="#lily" x="152" y="106" width="42" height="42"/><use href="#lily" x="246" y="106" width="42" height="42"/>
+      </svg>
+      <canvas class="burst" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end scallop">
+  <div class="wrap end-grid">
+    <figure class="arch" data-open><div class="clip"><img data-par src="images/garden-dusk.webp" srcset="images/garden-dusk-440.webp 440w, images/garden-dusk.webp 738w" sizes="(max-width:820px) 70vw, 340px" width="738" height="980" loading="lazy" alt="Smita sitting in a garden at dusk"></div></figure>
+    <div><h2 data-split>Thank you for stopping by</h2><p class="lead" data-r>Take a sunflower on your way out.</p><a class="btn" href="#top">Back to the top</a></div>
+  </div>
+  <div class="bigname" aria-hidden="true">Smita</div>
+</footer>
+
+<dialog id="viewer" aria-label="Photo viewer">
+  <figure><img id="v-img" alt=""><figcaption id="v-cap"></figcaption></figure>
+  <button type="button" id="v-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" id="v-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" id="v-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+</body>
+</html>
