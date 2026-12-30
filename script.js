@@ -100,6 +100,7 @@
   const near = (el, margin, f) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); f(); } }, { rootMargin: margin }); o.observe(el); };
   const engine = () => import('./flowers.js');
   near($('#wreath'), '0px', () => engine().then(f => f.wreath($('#wreath'), calm)).catch(flat));
+  near($('#tulips'), '0px', () => engine().then(f => f.tulipBed($('#tulips'), calm)).catch(flat));
   /* build the garden while the page is idle, so scrolling to it never stutters */
   let sown = false;
   const sow = () => {

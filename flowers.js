@@ -11,12 +11,12 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- textures: petal on the left, plain colour swatches on the right ---------- */
 const swatch = i => [0.91, 1 - (i + .5) / 8];
-function atlas(paint, swatches) {
-  const c = document.createElement('canvas'); c.width = c.height = 512;
-  const x = c.getContext('2d');
+function atlas(paint, swatches, sharp = 1) {
+  const c = document.createElement('canvas'); c.width = c.height = 512 * sharp;
+  const x = c.getContext('2d'); x.scale(sharp, sharp);
   paint(x, 412, 512);
   swatches.forEach((s, i) => { x.fillStyle = s; x.fillRect(420, i * 64, 92, 64); });
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4 * sharp;
   return t;
 }
 function petalPaint({ along, edge, edgeW = .3, vein, veins = 46, rib, ribW = 26, dots, dotTo = .62, dotN = 60, seed = 7 }) {
@@ -87,7 +87,7 @@ function spine(len, angle, nv, r0, z0) {
   return s;
 }
 function petal(shape, o) {
-  const { az, len, width, open, shut, cup = .3, shutCup = .9, ruffle = 0, nu = 8, nv = 16, r0 = .02, z0 = 0, delay = 0, peak = .8, shutW = .6, phase = 0, skew = 0 } = o;
+  const { az, len, width, open, shut, cup = .3, shutCup = .9, ruffle = 0, nu = 8, nv = 16, r0 = .02, z0 = 0, delay = 0, peak = .8, shutW = .6, phase = 0, skew = 0, blunt = .85 } = o;
   const A = spine(len, open, nv, r0, z0), B = spine(len, shut, nv, r0 * .8, z0), ca = Math.cos(az), sa = Math.sin(az);
   const put = (S, v, u, W, k, ruf) => {
     const [r, z, a] = S[Math.round(v * nv)];
@@ -96,7 +96,7 @@ function petal(shape, o) {
     return [R * ca - L * sa, R * sa + L * ca, Z];
   };
   shape.grid(nu, nv, (u, v) => {
-    const W = width * Math.sin(Math.PI * (.07 + .93 * v) ** peak) ** .85;
+    const W = width * Math.sin(Math.PI * (.07 + .93 * v) ** peak) ** blunt;
     const w = Number.isFinite(W) ? Math.max(0, W) : 0;
     return [put(A, v, u, w, cup, ruffle), put(B, v, u, w * shutW, shutCup, 0), [.402 + u * .385, .005 + v * .99]];
   }, delay);
@@ -207,6 +207,29 @@ const sunflower = {
     along: [[0, '#d9680a'], [.22, '#f79a0d'], [.6, '#ffbd1a'], [1, '#ffd84a']], vein: '#d97a08', veins: 34, rib: 'rgba(226,128,10,.4)', ribW: 22, edge: 'rgba(255,214,70,.5)', edgeW: .2
   }), ['#3d1a0c', '#8a4a12', '#6f6a22', '#2c1408', '#d98a1a', '#5f8f3c'])
 };
+/* tulips: three outer and three inner petals wrapped into a cup */
+const tulip = (along, edge, vein, rib) => ({
+  make() {
+    const s = new Shape();
+    for (let i = 0; i < 6; i++) {
+      const inner = i % 2, lift = inner ? .02 : .12;
+      petal(s, {
+        az: i * TAU / 6 + .05 * Math.sin(i * 4), len: inner ? 1.06 : 1.02, width: inner ? .285 : .3, r0: .02, z0: inner ? .02 : 0,
+        open: v => 1.45 * (1 - soft(v / .44)) + lift - .3 * soft((v - .35) / .4) + (inner ? .22 : .5) * soft((v - .74) / .26),
+        shut: v => 1.15 * (1 - soft(v / .34)) - .26 * soft((v - .25) / .6),
+        cup: .6, shutCup: .8, ruffle: .012, delay: inner ? .3 : 0, phase: i * 1.9, peak: 1.02, blunt: .62, nu: 14, nv: 26, shutW: .8
+      });
+    }
+    stamens(s, { n: 6, len: .3, spread: .07, thread: 0, tip: 1, tipLen: .1, pistil: 2 });
+    return s.build();
+  },
+  tex: () => atlas(petalPaint({ along, edge, edgeW: .3, vein, veins: 80, rib, ribW: 40, seed: 11 }), ['#e9e3a6', '#4a2438', '#b9cc78'], 2)
+});
+const tulips = {
+  tulip: tulip([[0, '#f4eba8'], [.09, '#f3a3b6'], [.3, '#e23f7c'], [.7, '#ea5a8f'], [1, '#f9b3c9']], 'rgba(255,206,221,.85)', '#b81e5c', 'rgba(196,28,94,.45)'),
+  'tulip-blush': tulip([[0, '#e4e9a4'], [.12, '#fbeee2'], [.45, '#fff4f3'], [.8, '#fcd3dd'], [1, '#f59dba']], 'rgba(250,176,200,.7)', '#eeb3c2', 'rgba(244,170,190,.45)'),
+  'tulip-coral': tulip([[0, '#f8e27a'], [.12, '#fbb36a'], [.4, '#f4744f'], [.75, '#f88a68'], [1, '#ffd0a6']], 'rgba(255,214,160,.85)', '#d14a30', 'rgba(222,72,48,.4)')
+};
 /* leafy stems, one unit tall, turned from the petal's z axis to y */
 function stem(kind) {
   const s = new Shape(), sun = kind === 'sunflower', turn = ([x, y, z]) => [x, z, -y];
@@ -218,7 +241,8 @@ function stem(kind) {
   };
   const line = Array.from({ length: 9 }, (_, i) => { const t = i / 8; return [.035 * Math.sin(t * 3), t, .02 * Math.sin(t * 4)]; });
   tube(s, line, v => (sun ? .019 : .0125) * (1.15 - .4 * v), 0, p => p, 7);
-  if (sun) for (let i = 0; i < 6; i++) add({ az: i * 2.4 + .4, len: .3 - i * .022, width: .105 - i * .007, r0: .01, cup: .28, ruffle: .012, open: v => .75 + 1.35 * v, nu: 6, nv: 10, peak: .55, phase: i }, .2 + i * .11);
+  if (kind === 'tulip') for (let i = 0; i < 3; i++) add({ az: i * 2.5 + .5, len: .74 - i * .1, width: .075, r0: .01, cup: 1.1, ruffle: .012, open: v => .16 + .2 * v + .95 * soft((v - .5) / .5), nu: 8, nv: 18, peak: .72, phase: i * 2 }, .01 + i * .035);
+  else if (sun) for (let i = 0; i < 6; i++) add({ az: i * 2.4 + .4, len: .3 - i * .022, width: .105 - i * .007, r0: .01, cup: .28, ruffle: .012, open: v => .75 + 1.35 * v, nu: 6, nv: 10, peak: .55, phase: i }, .2 + i * .11);
   else for (let i = 0; i < 13; i++) add({ az: i * 2.4, len: .27 - i * .009, width: .027, r0: .008, cup: .5, open: v => .55 + 1.25 * v, nu: 4, nv: 9, peak: .7, phase: i }, .12 + i * .062);
   return s.build();
 }
@@ -229,8 +253,9 @@ function leaf() {
 }
 const leafTex = (a, b, c, st) => () => atlas(petalPaint({ along: [[0, a], [.5, b], [1, c]], vein: '#24511f', veins: 26, rib: 'rgba(190,214,130,.75)', ribW: 9 }), [st]);
 const spec = {
-  sunflower, ...lily,
+  sunflower, ...lily, ...tulips,
   'stem-sunflower': { make: () => stem('sunflower'), tex: leafTex('#3f7430', '#4f8a3a', '#6ba24b', '#6f9a45') },
+  'stem-tulip': { make: () => stem('tulip'), tex: leafTex('#5d8f52', '#6fa262', '#93bd7c', '#8fb768') },
   leaf: { make: leaf, tex: leafTex('#2f6a2c', '#43853a', '#6da751', '#6a9b4a') },
   'stem-lily': { make: () => stem('lily'), tex: leafTex('#3b7431', '#4b8c3d', '#74ad57', '#6a9b4a') }
 };
@@ -259,7 +284,7 @@ export function pool(scene, kind, cap, time, shadow) {
   const open = new T.InstancedBufferAttribute(new Float32Array(cap).fill(1), 1); open.setUsage(T.DynamicDrawUsage);
   g.setAttribute('aOpen', open);
   const leaf = /stem|leaf/.test(kind);
-  const m = patch(new T.MeshStandardMaterial({ map: tex, side: T.DoubleSide, roughness: leaf ? .55 : .62, metalness: 0 }), time, leaf ? .04 : kind === 'lily-white' ? .16 : .09);
+  const m = patch(new T.MeshStandardMaterial({ map: tex, side: T.DoubleSide, roughness: leaf ? .55 : .62, metalness: 0 }), time, leaf ? .04 : kind === 'lily-white' ? .16 : kind.startsWith('tulip') ? .13 : .09);
   const mesh = new T.InstancedMesh(g, m, cap);
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); mesh.frustumCulled = false; mesh.count = 0;
   if (shadow) {
@@ -272,13 +297,13 @@ export function pool(scene, kind, cap, time, shadow) {
 }
 
 /* ---------- a canvas that only works while it is on screen ---------- */
-export function stage(canvas, { fov, build, still }) {
+export function stage(canvas, { fov, build, still, sharp }) {
   const small = Math.min(innerWidth, innerHeight) < 700;
   const r = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.05;
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(fov, 1, .1, 60), time = { value: 0 };
-  let dpr = Math.min(devicePixelRatio || 1, small ? 1.75 : 2), id = 0, last = 0, frame = 0, slow = 0, on = false;
+  let dpr = Math.min(devicePixelRatio || 1, sharp || (small ? 1.75 : 2)), id = 0, last = 0, frame = 0, slow = 0, on = false;
   const update = build({ scene, cam, time, small, r });
   const draw = dt => { time.value += dt; if (frame++ % 2 === 0) r.shadowMap.needsUpdate = true; update(time.value, dt); r.render(scene, cam); };
   const size = () => {
@@ -336,6 +361,45 @@ export function wreath(canvas, still) {
           e.order = 'XYZ'; pools[k].add(m.premultiply(g), op * (still ? 1 : .96 + .04 * Math.sin(t * 1.1 + i)));
         });
         for (const k in pools) pools[k].end(); leaves.end();
+      };
+    }
+  });
+}
+
+/* ---------- tulips around the closing portrait ---------- */
+/* x, depth, height, lean, colour: tall at the sides, low across the front */
+const bed = [
+  [-1.2, -.35, 2.02, .1, 1], [1.2, -.35, 1.96, -.11, 0], [-.98, -.1, 2.3, .05, 0], [1.0, -.12, 2.22, -.05, 2],
+  [-1.3, .1, 1.46, .16, 2], [1.32, .1, 1.5, -.17, 1], [-1.02, .3, 1.66, .07, 1], [1.05, .28, 1.62, -.07, 0],
+  [-1.2, .5, 1.0, .15, 0], [1.2, .5, 1.04, -.14, 2], [-.84, .58, 1.14, .05, 2], [.86, .56, 1.16, -.05, 1],
+  [-.6, .78, .7, .07, 0], [.6, .8, .74, -.07, 0], [-.3, .92, .52, .04, 1], [.31, .94, .5, -.04, 2], [0, 1.02, .6, 0, 0]
+];
+export function tulipBed(canvas, still) {
+  return stage(canvas, {
+    fov: 24, still, sharp: 3,
+    build({ scene, cam, time }) {
+      cam.position.set(0, .1, 7.4); cam.lookAt(0, 0, 0);
+      scene.add(new T.HemisphereLight('#fff2f7', '#a35a80', 1.35)); sun(scene, [-3.4, 4.8, 5], 2.4, 2.9, 2048);
+      const kinds = Object.keys(tulips), heads = kinds.map(k => pool(scene, k, bed.length, time, true)), stems = pool(scene, 'stem-tulip', bed.length, time, true);
+      const m = new T.Matrix4(), v = new T.Vector3(), sc = new T.Vector3(), q = new T.Quaternion(), a = new T.Quaternion(), b = new T.Quaternion(), e = new T.Euler();
+      let px = 0, tx = 0;
+      if (!still && matchMedia('(hover:hover)').matches) addEventListener('pointermove', ev => { tx = ev.clientX / innerWidth - .5; }, { passive: true });
+      return (t, dt) => {
+        px += (tx - px) * Math.min(1, dt * 2.5);
+        heads.forEach(h => h.begin()); stems.begin();
+        bed.forEach(([x, z, h, lean, k], i) => {
+          const s = t - .3 - (i * 7 % bed.length) * .09, up = still ? 1 : out(s / 1.8), size = still ? 1 : out((s - .5) / 1.4), op = still ? 1 : soft((s - 1.3) / 2.2);
+          const wind = Math.sin(t * 1.05 + x * 1.4 + i) * .022 + Math.sin(t * 2.1 + i * 2) * .008 - px * .09;
+          q.setFromEuler(e.set(0, 0, lean + wind)); b.copy(q).multiply(a.setFromEuler(e.set(0, i * 1.9, 0)));
+          const w = .75 + h * .22;
+          m.compose(v.set(x * .93, -1.62, z), b, sc.set(w * mix(.4, 1, up), h * up + .0001, w * mix(.4, 1, up))); stems.add(m, 1);
+          v.set(.035 * Math.sin(3), .985, .02 * Math.sin(4)).applyMatrix4(m);
+          /* stand the cup upright, tip it a little towards the viewer, then turn it on its own axis */
+          b.copy(q).multiply(a.setFromEuler(e.set(-Math.PI / 2 + .3 + .1 * Math.sin(i * 3), 0, 0))).multiply(a.setFromEuler(e.set(0, 0, i * 1.3 + wind)));
+          m.compose(v, b, sc.setScalar((.4 + .035 * Math.sin(i * 5)) * mix(.6, 1, op) * size + .0001));
+          heads[k].add(m, op * (still ? 1 : .9 + .1 * Math.sin(t * .7 + i)));
+        });
+        heads.forEach(h => h.end()); stems.end();
       };
     }
   });
